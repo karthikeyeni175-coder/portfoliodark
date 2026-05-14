@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karthikeyeni M — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
+    rel="stylesheet">
+  <link rel='stylesheet' href='styles.css'>
+</head>
+
+<body>
+
+  <!-- CURSOR -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+  <div id="scroll-bar"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-wrap">
+      <div class="loader-hex"></div>
+      <div class="loader-inner"></div>
+    </div>
+    <div class="loader-label">INITIALIZING</div>
+    <div class="loader-sub">Karthikeyeni M Portfolio</div>
+  </div>
+
+  <!-- BG CANVAS -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">KM</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#skills" onclick="toggleMenu()">Skills</a>
+    <a href="#experience" onclick="toggleMenu()">Experience</a>
+    <a href="#projects" onclick="toggleMenu()">Projects</a>
+    <a href="#achievements" onclick="toggleMenu()">Achievements</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero">
+    <canvas id="hero-particles" style="position:absolute;inset:0;z-index:1;pointer-events:none"></canvas>
+    <div class="hero-inner" style="position:relative;z-index:2">
+      <div class="hero-info">
+        <div class="hero-badge"><span class="hero-dot"></span> Available for Opportunities</div>
+        <div class="hero-name">
+          <span class="first"
+            style="font-family:'Playfair Display',serif;font-style:italic;font-weight:900;letter-spacing:-.02em">Karthikeyeni</span>
+          <span class="last"
+            style="font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.03em;font-size:.72em">M</span>
+        </div>
+        <div class="hero-typed-wrap">
+          <span id="typed-text"></span><span class="typed-cursor">|</span>
+        </div>
+        <p class="hero-desc">
+          Passionate <strong style="color:var(--neon-gold)">CSE Student</strong> at Chendhuran College of Engineering &
+          Technology — crafting immersive digital experiences through Full Stack Development, UI/UX Design, and
+          innovative problem-solving.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">🚀 View Projects</a>
+          <a href="#contact" class="btn-outline">📬 Contact Me</a>
+          <a href="#" class="btn-ghost" onclick="alert('Resume download coming soon!')">📄 Resume</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="profile-card" id="profile-card">
+          <div class="floating-orb orb1"></div>
+          <div class="floating-orb orb2"></div>
+          <div class="floating-orb orb3"></div>
+          <div class="floating-orb orb4"></div>
+          <div class="card-body">
+            <div class="card-corner tl"></div>
+            <div class="card-corner tr"></div>
+            <div class="card-corner bl"></div>
+            <div class="card-corner br"></div>
+            <div class="card-glow"></div>
+            <div class="card-avatar">
+              <img src="images/profile.png" alt="Karthikeyeni M" width="110" height="110" decoding="async">
+            </div>
+            <div class="card-name">Karthikeyeni M</div>
+            <div class="card-role">Full Stack Developer</div>
+            <div class="card-stats">
+              <div class="stat-item">
+                <div class="stat-num">Ongoing</div>
+                <div class="stat-label">Study</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">3+</div>
+                <div class="stat-label">Projects</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">2+</div>
+                <div class="stat-label">Internships</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="section" id="about" style="background:linear-gradient(180deg,var(--dark) 0%,var(--dark2) 100%)">
+    <div
+      style="position:absolute;top:10%;left:-10%;width:400px;height:400px;border-radius:50%;background:var(--neon-gold);filter:blur(120px);opacity:.04;pointer-events:none">
+    </div>
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">01 — About Me</div>
+      <div class="section-heading reveal">Who I <span>Am</span></div>
+      <div class="section-line reveal"></div>
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-hex-wrap">
+            <div class="about-hex-ring"></div>
+            <div class="about-hex-ring2"></div>
+            <div class="about-hex">CSE</div>
+          </div>
+        </div>
+        <div class="about-info reveal">
+          <p class="about-text">
+            I'm <strong>Karthikeyeni M</strong>, a Computer Science Engineering student at <strong>Chendhuran College of
+              Engineering and Technology</strong>. Currently building strong academic foundations while growing my
+            practical skills.
+          </p>
+          <p class="about-text">
+            I'm deeply passionate about <strong>Full Stack Development</strong> and <strong>UI/UX Design</strong> —
+            creating solutions that are not just functional but visually stunning. I bring strong <strong>presentation
+              and leadership skills</strong> to every project I work on.
+          </p>
+          <div class="about-tags">
+            <span class="tag">Full Stack Dev</span>
+            <span class="tag">UI/UX Design</span>
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Blender</span>
+            <span class="tag">Canva</span>
+          </div>
+          <div class="about-stats">
+
+
+            <div class="astat">
+              <div class="astat-num">CSE</div>
+              <div class="astat-label">Department</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ==================== SKILLS ==================== -->
+  <section class="section" id="skills" style="background:var(--dark3)">
+    <div
+      style="position:absolute;top:20%;right:-5%;width:350px;height:350px;border-radius:50%;background:var(--neon-gold-dark);filter:blur(110px);opacity:.04;pointer-events:none">
+    </div>
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">02 — Skills</div>
+      <div class="section-heading reveal">My <span>Expertise</span></div>
+      <div class="section-line reveal"></div>
+      <div class="skills-grid">
+
+        <!-- Programming -->
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">💻</div>
+          <div class="skill-card-title">Programming Languages</div>
+          <div class="skill-items">
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">Python</span><span
+                  class="skill-item-pct">85%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="85"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">JavaScript</span><span
+                  class="skill-item-pct">80%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="80"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">HTML &amp; CSS</span><span
+                  class="skill-item-pct">90%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="90"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">Java (Basic)</span><span
+                  class="skill-item-pct">65%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="65"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">C</span><span class="skill-item-pct">70%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="70"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">🛠️</div>
+          <div class="skill-card-title">Tools &amp; Technologies</div>
+          <div class="skill-items">
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">Full Stack Dev</span><span
+                  class="skill-item-pct">80%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="80"
+                  style="background:linear-gradient(90deg,var(--neon-gold),var(--neon-gold-dark))"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">UI/UX Design</span><span
+                  class="skill-item-pct">78%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="78"
+                  style="background:linear-gradient(90deg,var(--neon-gold),var(--neon-gold-dark))"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">Canva</span><span
+                  class="skill-item-pct">92%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="92"
+                  style="background:linear-gradient(90deg,var(--neon-gold),var(--neon-gold-dark))"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">Blender</span><span
+                  class="skill-item-pct">70%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="70"
+                  style="background:linear-gradient(90deg,var(--neon-gold),var(--neon-gold-dark))"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">Git &amp; GitHub</span><span
+                  class="skill-item-pct">75%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="75"
+                  style="background:linear-gradient(90deg,var(--neon-gold),var(--neon-gold-dark))"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">🗄️</div>
+          <div class="skill-card-title">Backend &amp; Database</div>
+          <div class="skill-items">
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">MongoDB</span><span
+                  class="skill-item-pct">75%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="75"
+                  style="background:linear-gradient(90deg,var(--neon-gold-dark),var(--neon-gold))"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">Firebase</span><span
+                  class="skill-item-pct">72%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="72"
+                  style="background:linear-gradient(90deg,var(--neon-gold-dark),var(--neon-gold))"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">MySQL</span><span
+                  class="skill-item-pct">70%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="70"
+                  style="background:linear-gradient(90deg,var(--neon-gold-dark),var(--neon-gold))"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">REST APIs</span><span
+                  class="skill-item-pct">68%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="68"
+                  style="background:linear-gradient(90deg,var(--neon-gold-dark),var(--neon-gold))"></div>
+              </div>
+            </div>
+            <div>
+              <div class="skill-item-row"><span class="skill-item-name">Node.js</span><span
+                  class="skill-item-pct">65%</span></div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="65"
+                  style="background:linear-gradient(90deg,var(--neon-gold-dark),var(--neon-gold))"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ==================== EXPERIENCE ==================== -->
+  <section class="section" id="experience" style="background:linear-gradient(180deg,var(--dark3),var(--dark2))">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">03 — Experience</div>
+      <div class="section-heading reveal">My <span>Journey</span></div>
+      <div class="section-line reveal"></div>
+      <div class="timeline" style="max-width:700px">
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-year">INTERNSHIP — 2024</div>
+          <div class="tl-title">Industrial Training Intern</div>
+          <div class="tl-company">⚡ BHEL (Bharat Heavy Electricals Limited) — Trichy</div>
+          <div class="tl-desc">Gained hands-on exposure to engineering systems and industrial processes at one of
+            India's premier public sector undertakings. Developed a strong understanding of real-world engineering
+            workflows and technical operations.</div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-year">INTERNSHIP — 2025</div>
+          <div class="tl-title">Full Stack Development Intern</div>
+          <div class="tl-company">🖥️ SGS IT Park — Full Stack Development</div>
+          <div class="tl-desc">Worked on real-world web development projects using modern full-stack technologies. Built
+            dynamic, responsive web applications, collaborated with senior developers, and delivered client-ready
+            solutions with clean, maintainable code.</div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-year">EDUCATION — 2024 – PRESENT</div>
+          <div class="tl-title">B.E. Computer Science Engineering</div>
+          <div class="tl-company">🎓 Chendhuran College of Engineering and Technology</div>
+          <div class="tl-desc">Currently pursuing BE in CSE with strong academic progress up to 5th Semester. Active
+            participant in technical events, presentations, and extracurricular activities. Recognized for leadership
+            and academic excellence.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section class="section" id="projects" style="background:var(--dark)">
+    <div
+      style="position:absolute;bottom:10%;left:5%;width:300px;height:300px;border-radius:50%;background:var(--neon-gold-dark);filter:blur(100px);opacity:.05;pointer-events:none">
+    </div>
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">04 — Projects</div>
+      <div class="section-heading reveal">Featured <span>Work</span></div>
+      <div class="section-line reveal"></div>
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background:linear-gradient(135deg,#1a0533,#2d0a50,#1a0533)"></div>
+            <div class="project-icon">🧁</div>
+          </div>
+          <div class="project-body">
+            <div class="project-name">Popssy Bakery Website</div>
+            <div class="project-desc">A visually rich, fully responsive bakery website with product showcases, ordering
+              functionality, and an elegant UI designed to attract and delight customers.</div>
+            <div class="project-tags">
+              <span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">JavaScript</span><span
+                class="ptag">UI/UX</span>
+            </div>
+            <div class="project-links">
+              <a class="plink plink-git" href="#">⬡ GitHub</a>
+              <a class="plink plink-demo" href="#">▶ Live Demo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seeds Therapy Center -->
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background:linear-gradient(135deg,#0d2818,#1a4d2e,#0f2d1a)"></div>
+            <div class="project-icon">🌱</div>
+          </div>
+          <div class="project-body">
+            <div class="project-name">Seeds Therapy Center</div>
+            <div class="project-desc">A warm, responsive website for a children’s therapy center in Coimbatore — speech,
+              occupational, and behavioral therapy services, appointments, and parent-focused storytelling.</div>
+            <div class="project-tags">
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.1);color:var(--neon-gold);border-color:rgba(96,165,250,0.2)">HTML</span>
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.1);color:var(--neon-gold);border-color:rgba(96,165,250,0.2)">CSS</span>
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.1);color:var(--neon-gold);border-color:rgba(96,165,250,0.2)">JavaScript</span>
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.1);color:var(--neon-gold);border-color:rgba(96,165,250,0.2)">UI/UX</span>
+            </div>
+            <div class="project-links">
+              <a class="plink plink-git" href="https://github.com/karthikeyeni175-coder/seeds-therapy-center"
+                target="_blank" rel="noopener noreferrer">⬡ GitHub</a>
+              <a class="plink plink-demo" href="https://karthikeyeni175-coder.github.io/seeds-therapy-center/"
+                target="_blank" rel="noopener noreferrer">▶ Live Demo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background:linear-gradient(135deg,#001a33,#002d50,#001a33)"></div>
+            <div class="project-icon">🚗</div>
+          </div>
+          <div class="project-body">
+            <div class="project-name">Car Service Website</div>
+            <div class="project-desc">A professional automotive service platform with appointment booking, service
+              catalog, and customer management features — built for real-world business use.</div>
+            <div class="project-tags">
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.1);color:var(--neon-gold);border-color:rgba(96,165,250,0.2)">HTML</span>
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.1);color:var(--neon-gold);border-color:rgba(96,165,250,0.2)">CSS</span>
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.1);color:var(--neon-gold);border-color:rgba(96,165,250,0.2)">JS</span>
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.1);color:var(--neon-gold);border-color:rgba(96,165,250,0.2)">MySQL</span>
+            </div>
+            <div class="project-links">
+              <a class="plink plink-git" href=" https://karthikeyeni175-coder.github.io/service-car/">⬡ GitHub</a>
+              <a class="plink plink-demo" href="#">▶ Live Demo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background:linear-gradient(135deg,#001a1a,#002d33,#001a1a)"></div>
+            <div class="project-icon">🪪</div>
+          </div>
+          <div class="project-body">
+            <div class="project-name">College ID Card Generator</div>
+            <div class="project-desc">A smart system to generate, manage, and download college ID cards with integrated
+              QR codes for verification — used by college departments for student identity management.</div>
+            <div class="project-tags">
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.08);color:var(--neon-gold-light);border-color:rgba(96,165,250,0.2)">Python</span>
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.08);color:var(--neon-gold-light);border-color:rgba(96,165,250,0.2)">Firebase</span>
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.08);color:var(--neon-gold-light);border-color:rgba(96,165,250,0.2)">QR
+                Code</span>
+              <span class="ptag"
+                style="background:rgba(96,165,250,0.08);color:var(--neon-gold-light);border-color:rgba(96,165,250,0.2)">Web</span>
+            </div>
+            <div class="project-links">
+              <a class="plink plink-git" href="#">⬡ GitHub</a>
+              <a class="plink plink-demo" href="#">▶ Live Demo</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ==================== ACHIEVEMENTS ==================== -->
+  <section class="section" id="achievements" style="background:var(--dark2)">
+    <div
+      style="position:absolute;top:20%;right:5%;width:300px;height:300px;border-radius:50%;background:var(--neon-gold);filter:blur(110px);opacity:.03;pointer-events:none">
+    </div>
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">05 — Achievements</div>
+      <div class="section-heading reveal">My <span>Milestones</span></div>
+      <div class="section-line reveal"></div>
+      <div class="achieve-grid">
+        <div class="achieve-card reveal">
+          <span class="achieve-icon">🏆</span>
+          <div class="achieve-title">1st Prize — Presentation & Quiz</div>
+          <div class="achieve-desc">Secured First Prize in an inter-college Presentation and Quiz competition,
+            demonstrating deep technical knowledge, confident delivery, and leadership under pressure.</div>
+        </div>
+        <div class="achieve-card reveal">
+          <span class="achieve-icon">🚗</span>
+          <div class="achieve-title">SAE Member — Society of Automotive Engineers</div>
+          <div class="achieve-desc">Active member of SAE India, engaging in automotive engineering discussions,
+            innovation events, and industry-level competitions as part of the national chapter.</div>
+        </div>
+        <div class="achieve-card reveal">
+          <span class="achieve-icon">🏅</span>
+          <div class="achieve-title">Tire One Competition Participant</div>
+          <div class="achieve-desc">Participated in the prestigious Tier One competition, showcasing technical skills
+            and innovative thinking in a high-stakes competitive environment.</div>
+        </div>
+        <div class="achieve-card reveal">
+          <span class="achieve-icon">⭐</span>
+          <div class="achieve-title">Tire Two Event — JJ Engineering College</div>
+          <div class="achieve-desc">Represented the institution at the Tier Two event held at JJ Engineering College,
+            participating in competitive rounds and gaining valuable experience.</div>
+        </div>
+        <div class="achieve-card reveal">
+          <span class="achieve-icon">🔧</span>
+          <div class="achieve-title">Welding & Metal Shielding</div>
+          <div class="achieve-desc">Gained practical hands-on experience in welding techniques and metal shielding
+            processes during industrial visits and technical workshops.</div>
+        </div>
+        <div class="achieve-card reveal">
+          <span class="achieve-icon">🎓</span>
+          <div class="achieve-title">Academic Excellence</div>
+          <div class="achieve-desc">Maintained strong academic progress throughout 5 semesters, reflecting dedication,
+            hard work, and a deep understanding of core CSE concepts.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ==================== LEADERSHIP ==================== -->
+  <section class="section" id="leadership" style="background:linear-gradient(135deg,var(--dark3) 0%,var(--dark) 100%)">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">06 — Leadership</div>
+      <div class="section-heading reveal">Leading with <span>Purpose</span></div>
+      <div class="section-line reveal"></div>
+      <div class="lead-grid">
+        <div class="lead-card reveal">
+          <div class="lead-icon-wrap">🎙️</div>
+          <div>
+            <div class="lead-title">Bold Presenter & Speaker</div>
+            <div class="lead-desc">Known for delivering confident, impactful presentations in front of large audiences.
+              Comfortable with technical and non-technical subjects, commanding attention and driving engagement.</div>
+          </div>
+        </div>
+        <div class="lead-card reveal">
+          <div class="lead-icon-wrap">🎪</div>
+          <div>
+            <div class="lead-title">College Function Coordinator</div>
+            <div class="lead-desc">Successfully coordinated multiple college functions and events, managing logistics,
+              teams, and timelines to ensure smooth, memorable experiences for all participants.</div>
+          </div>
+        </div>
+        <div class="lead-card reveal">
+          <div class="lead-icon-wrap">👩‍🏫</div>
+          <div>
+            <div class="lead-title">Student Mentor</div>
+            <div class="lead-desc">Guided fellow students through academic challenges, project planning, and technical
+              concepts — fostering a collaborative learning environment and peer growth.</div>
+          </div>
+        </div>
+        <div class="lead-card reveal">
+          <div class="lead-icon-wrap">📋</div>
+          <div>
+            <div class="lead-title">HOD-Approved Presentation Sessions</div>
+            <div class="lead-desc">Organized and conducted authorized presentation sessions with direct HOD approval,
+              demonstrating trust, responsibility, and exceptional initiative at the department level.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section" id="contact" style="background:var(--dark)">
+    <div
+      style="position:absolute;bottom:0;left:30%;width:500px;height:300px;background:var(--neon-gold-dark);filter:blur(140px);opacity:.05;pointer-events:none">
+    </div>
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">07 — Contact</div>
+      <div class="section-heading reveal">Let's <span>Connect</span></div>
+      <div class="section-line reveal"></div>
+      <div class="contact-wrap">
+        <div class="contact-info reveal">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">Thiruppathur, Sivaganga, Tamil Nadu</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value"><a href="mailto:karthikeyeni175@gmail.com">karthikeyeni175@gmail.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📱</div>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-value"><a href="tel:9363699227" style="color:var(--neon-gold)">+91 9363699227</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🎓</div>
+            <div>
+              <div class="contact-item-label">College</div>
+              <div class="contact-item-value">Chendhuran College of Engineering & Technology</div>
+            </div>
+          </div>
+          <div>
+            <div
+              style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:600">
+              Connect on Social</div>
+            <div class="socials">
+              <a class="social-btn" href="#" title="LinkedIn" aria-label="LinkedIn">
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                  aria-hidden="true">
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+              </a>
+              <a class="social-btn" href="https://github.com/karthikeyeni175-coder" title="GitHub"
+                aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                  aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.866-.013-1.7-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+              </a>
+              <a class="social-btn" href="#" title="Instagram" aria-label="Instagram">
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                  aria-hidden="true">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </a>
+              <a class="social-btn" href="mailto:karthikeyeni175@gmail.com" title="Email" aria-label="Email">
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <path d="M22 6l-10 7L2 6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form reveal">
+          <div class="form-title">Send Me a Message ✨</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-input" placeholder="Your Name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" placeholder="your@email.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-input" placeholder="Project Discussion / Collaboration">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input" placeholder="Tell me about your project or opportunity..."></textarea>
+          </div>
+          <button class="form-submit" onclick="handleFormSubmit(this)">🚀 Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+     UNIQUE FEATURE 1: LIVE CLOCK (pro)
+===================================================== -->
+  <div id="live-clock" class="live-clock" role="timer" aria-live="polite" aria-atomic="true"
+    title="Your local date & time — updates every second">
+    <div class="live-clock-glow" aria-hidden="true"></div>
+    <div class="live-clock-inner">
+      <div class="live-clock-head">
+        <span class="live-clock-pulse" aria-hidden="true"></span>
+        <span class="live-clock-badge">Live</span>
+        <span class="live-clock-sync" id="clock-sync"></span>
+      </div>
+      <time id="clock-time" class="live-clock-time" datetime=""></time>
+      <div id="clock-date" class="live-clock-date"></div>
+      <div id="clock-meta" class="live-clock-meta"></div>
+      <div id="clock-greeting" class="live-clock-greeting"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+     UNIQUE FEATURE 2: MINI AI CHAT BOT BUTTON + PANEL
+===================================================== -->
+  <div id="chat-btn" onclick="toggleChat()" style="
+  position:fixed;bottom:28px;right:28px;z-index:700;
+  width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg,var(--neon-gold),var(--neon-gold-dark));
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;cursor:pointer;color:#fff;
+  box-shadow:0 0 28px rgba(96,165,250,0.5),0 0 60px rgba(96,165,250,0.2);
+  transition:all .3s;animation:chatPulse 2.5s ease-in-out infinite;
+">💬</div>
+  <div id="chat-panel" style="
+  position:fixed;bottom:100px;right:28px;z-index:700;
+  width:320px;border-radius:20px;overflow:hidden;
+  background:rgba(7,7,26,0.96);border:1px solid rgba(96,165,250,0.25);
+  box-shadow:0 24px 60px rgba(96,165,250,0.2);
+  display:none;flex-direction:column;
+  backdrop-filter:blur(30px);
+  transform:scale(0.9) translateY(20px);opacity:0;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+">
+    <div
+      style="background:linear-gradient(135deg,rgba(96,165,250,0.15),rgba(96,165,250,0.1));padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div
+          style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--neon-gold),var(--neon-gold-dark));display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 14px rgba(96,165,250,0.4)">
+          ✨</div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:#fff">KM Assistant</div>
+          <div style="font-size:10px;color:var(--neon-gold-light);display:flex;align-items:center;gap:4px"><span
+              style="width:5px;height:5px;background:var(--neon-gold-light);border-radius:50%;display:inline-block;animation:blink 1s infinite"></span>Online
+          </div>
+        </div>
+      </div>
+      <div onclick="toggleChat()" style="cursor:pointer;font-size:18px;color:var(--muted);line-height:1;padding:4px">✕
+      </div>
+    </div>
+    <div id="chat-messages"
+      style="height:240px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin">
+    </div>
+    <div style="padding:12px 14px;border-top:1px solid rgba(255,255,255,0.06);display:flex;gap:8px">
+      <input id="chat-input" type="text" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendChat()"
+        style="
+      flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+      border-radius:8px;padding:10px 14px;color:#f8f5ee;font-family:'Inter',sans-serif;
+      font-size:13px;outline:none;
+    ">
+      <button onclick="sendChat()" style="
+      width:38px;height:38px;border-radius:8px;border:none;cursor:pointer;
+      background:linear-gradient(135deg,var(--neon-gold),var(--neon-gold-dark));font-size:16px;
+      flex-shrink:0;transition:all .3s;color:#fff;
+    ">→</button>
+    </div>
+    <!-- Quick replies -->
+    <div id="quick-replies" style="padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:6px"></div>
+  </div>
+
+  <!-- =====================================================
+     UNIQUE FEATURE 3: SKILL CONSTELLATION CANVAS
+===================================================== -->
+  <section class="section" id="constellation" style="background:var(--dark);padding:80px 48px">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">★ Unique Feature</div>
+      <div class="section-heading reveal">Skill <span>Constellation</span></div>
+      <div class="section-line reveal"></div>
+      <p style="color:var(--muted);font-size:15px;margin-bottom:32px;max-width:600px" class="reveal">An interactive map
+        of my skills — hover over any node to explore. The closer the skill is to the center, the stronger my
+        proficiency.</p>
+      <canvas id="constellation-canvas"
+        style="width:100%;max-width:800px;height:480px;display:block;margin:0 auto;border-radius:20px;border:1px solid rgba(96,165,250,0.1);background:rgba(7,7,26,0.6);cursor:crosshair"></canvas>
+      <div id="const-tooltip" style="
+      position:fixed;z-index:800;pointer-events:none;
+      background:rgba(7,7,26,0.95);border:1px solid rgba(96,165,250,0.3);
+      border-radius:10px;padding:10px 16px;
+      font-family:'Syne',sans-serif;font-size:11px;
+      box-shadow:0 0 20px rgba(96,165,250,0.2);
+      opacity:0;transition:opacity .2s;white-space:nowrap;
+    ">
+        <div id="const-tt-name" style="color:#fff;font-weight:700;margin-bottom:3px"></div>
+        <div id="const-tt-level" style="color:var(--neon-gold)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="footer-logo">Karthikeyeni M</div>
+    <div class="footer-text">B.E. CSE @ Chendhuran College of Engineering & Technology</div>
+    <div class="footer-text">Crafted with <span class="footer-heart">♥</span> — karthikeyeni175@gmail.com</div>
+    <div class="footer-text" style="font-size:11px;letter-spacing:.2em;margin-top:4px">© 2025 Karthikeyeni M. All rights
+      reserved.</div>
+  </footer>
+
+  <!-- =====================================================
+     UNIQUE FEATURE 4: MATRIX RAIN EASTER EGG TRIGGER
+===================================================== -->
+  <div id="matrix-overlay" style="
+  display:none;position:fixed;inset:0;z-index:5000;
+  background:#000;font-family:'Syne',sans-serif;
+">
+    <canvas id="matrix-canvas" style="position:absolute;inset:0"></canvas>
+    <div style="
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    text-align:center;z-index:1;
+  ">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,48px);font-weight:900;
+      background:linear-gradient(135deg,var(--neon-gold),var(--neon-gold-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      margin-bottom:12px;animation:blink .8s step-start infinite">
+        KARTHIKEYENI M
+      </div>
+      <div style="font-size:12px;letter-spacing:.3em;color:var(--neon-gold-light);margin-bottom:28px">SYSTEM OVERRIDE —
+        PORTFOLIO v2.0</div>
+      <button onclick="closeMatrix()" style="
+      padding:12px 32px;border-radius:6px;border:1px solid var(--neon-gold);
+      background:transparent;color:var(--neon-gold);
+      font-family:'Syne',sans-serif;font-size:11px;letter-spacing:.2em;
+      cursor:pointer;transition:all .3s;
+    " onmouseover="this.style.background='rgba(96,165,250,0.1)'" onmouseout="this.style.background='transparent'">
+        ← EXIT MATRIX
+      </button>
+    </div>
+  </div>
+
+  <!-- Matrix Trigger Button (hidden, revealed on secret area hover) -->
+  <div id="matrix-trigger" onclick="openMatrix()" style="
+  position:fixed;top:50%;right:-60px;transform:translateY(-50%) rotate(90deg);
+  z-index:600;background:rgba(96,165,250,0.08);border:1px solid rgba(96,165,250,0.2);
+  padding:6px 14px;border-radius:4px 4px 0 0;font-family:'Syne',sans-serif;
+  font-size:9px;letter-spacing:.2em;color:var(--neon-gold);cursor:pointer;
+  transition:right .4s cubic-bezier(.34,1.56,.64,1);
+" onmouseover="this.style.right='-2px'" onmouseout="this.style.right='-60px'">
+    ▶ MATRIX
+  </div>
+
+  <!-- =====================================================
+     UNIQUE FEATURE 5: FLOATING DOCK (Quick Nav)
+===================================================== -->
+  <div id="float-dock" style="
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:600;display:flex;gap:6px;
+  background:rgba(7,7,26,0.85);border:1px solid rgba(96,165,250,0.18);
+  border-radius:20px;padding:8px 14px;
+  backdrop-filter:blur(24px);
+  box-shadow:0 8px 32px rgba(96,165,250,0.12);
+  transition:all .3s;
+">
+    <div class="dock-btn" onclick="scrollToSection('hero')" title="Home">🏠</div>
+    <div class="dock-btn" onclick="scrollToSection('about')" title="About">👤</div>
+    <div class="dock-btn" onclick="scrollToSection('skills')" title="Skills">⚡</div>
+    <div class="dock-btn" onclick="scrollToSection('projects')" title="Projects">🚀</div>
+    <div class="dock-btn" onclick="scrollToSection('constellation')" title="Constellation">✨</div>
+    <div class="dock-btn" onclick="scrollToSection('contact')" title="Contact">📬</div>
+  </div>
+
+  <script defer src='script.js'></script>
+</body>
+
+</html>
